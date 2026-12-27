@@ -323,9 +323,9 @@ export default function PulpitPage({ params }: { params: Promise<{ id: string }>
     }
   }
 
-  if (loading) return <div className="flex h-screen flex-col items-center justify-center gap-4 bg-[#0B1F3A] p-8"><Skeleton className="h-10 w-72 bg-white/10" /><Skeleton className="h-[60vh] w-full max-w-3xl bg-white/10" /></div>
+  if (loading) return <div className="flex h-dvh flex-col items-center justify-center gap-4 bg-[#0B1F3A] p-8"><Skeleton className="h-10 w-72 bg-white/10" /><Skeleton className="h-[60vh] w-full max-w-3xl bg-white/10" /></div>
   if (error || !sermon) return (
-    <div className="flex h-screen flex-col items-center justify-center gap-4 bg-background p-8 text-center">
+    <div className="flex h-dvh flex-col items-center justify-center gap-4 bg-background p-8 text-center">
       <MonitorPlay className="h-12 w-12 text-muted-foreground" />
       <h1 className="text-xl font-semibold">{error ?? 'Sermão não encontrado'}</h1>
       <Button asChild><Link href="/pulpito">Voltar ao modo púlpito</Link></Button>
@@ -351,7 +351,7 @@ export default function PulpitPage({ params }: { params: Promise<{ id: string }>
         : 'border-white/10 bg-black/40 text-white/90'
 
   return (
-    <div className={cn('relative flex h-screen flex-col overflow-hidden', themeClass)}>
+    <div className={cn('relative flex h-dvh flex-col overflow-hidden', themeClass)}>
       {/* Barra superior de controles */}
       <header className={cn('relative z-30 flex flex-wrap items-center gap-2 border-b border-white/10 bg-black/25 px-3 py-2 backdrop-blur-md transition-opacity duration-300 sm:px-5', !controlsVisible && 'pointer-events-none opacity-0')}>
         <Button variant="ghost" size="icon-sm" onClick={() => router.push('/pulpito')} title="Sair (Esc)" aria-label="Sair do modo púlpito">
@@ -374,14 +374,14 @@ export default function PulpitPage({ params }: { params: Promise<{ id: string }>
         <div className="flex flex-wrap items-center gap-1">
           <Button variant="ghost" size="sm" className="h-8 text-xs" onClick={() => setIndexOpen(true)} title="Índice (I)"><List className="h-4 w-4" /><span className="hidden sm:inline">Índice</span></Button>
           <Button variant="ghost" size="sm" className="h-8 text-xs" onClick={() => setSettingsOpen(true)} title="Ajustes (S)"><SlidersHorizontal className="h-4 w-4" /><span className="hidden sm:inline">Ajustes</span></Button>
-          <Button variant="ghost" size="icon-sm" onClick={() => changeFontSize(-2)} title="Diminuir fonte (-)" aria-label="Diminuir fonte"><Minus className="h-4 w-4" /></Button>
-          <span className="w-9 text-center text-xs" title="Tamanho da fonte">{prefs.pulpit.fontSize}</span>
-          <Button variant="ghost" size="icon-sm" onClick={() => changeFontSize(2)} title="Aumentar fonte (+)" aria-label="Aumentar fonte"><Plus className="h-4 w-4" /></Button>
+          <Button variant="ghost" size="icon-sm" className="hidden sm:inline-flex" onClick={() => changeFontSize(-2)} title="Diminuir fonte (-)" aria-label="Diminuir fonte"><Minus className="h-4 w-4" /></Button>
+          <span className="hidden w-9 items-center justify-center text-center text-xs sm:inline-flex" title="Tamanho da fonte">{prefs.pulpit.fontSize}</span>
+          <Button variant="ghost" size="icon-sm" className="hidden sm:inline-flex" onClick={() => changeFontSize(2)} title="Aumentar fonte (+)" aria-label="Aumentar fonte"><Plus className="h-4 w-4" /></Button>
           <Button variant="ghost" size="icon-sm" onClick={toggleFullscreen} title={isFullscreen ? 'Sair da tela cheia (F)' : 'Tela cheia (F)'} aria-label="Tela cheia">
             {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
           </Button>
           <Button variant="ghost" size="icon-sm" onClick={() => setControlsVisible(false)} title="Ocultar barra (H)" aria-label="Ocultar barra"><ChevronUp className="h-4 w-4" /></Button>
-          <Button variant="ghost" size="icon-sm" asChild title="Editar sermão"><Link href={`/sermon/${sermon.id}`}><Edit3 className="h-4 w-4" /></Link></Button>
+          <Button variant="ghost" size="icon-sm" className="hidden sm:inline-flex" asChild title="Editar sermão"><Link href={`/sermon/${sermon.id}`}><Edit3 className="h-4 w-4" /></Link></Button>
         </div>
       </header>
 

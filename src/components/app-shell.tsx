@@ -72,6 +72,9 @@ export function AppShell({ children, user }: {
   const router = useRouter()
   const online = useOnlineStatus()
   const { theme, setTheme } = useTheme()
+  // Modo apresentação (/pulpito/[id]): oculta chrome do app para o sermão
+  // ocupar toda a tela — principalmente no celular.
+  const isPresentation = pathname.startsWith('/pulpito/')
   const [collapsedOverride, setCollapsedOverride] = React.useState<boolean | null>(null)
   const collapsedStored = React.useSyncExternalStore(subscribeStorage, getCollapsedSnapshot, getServerFalse)
   const collapsed = collapsedOverride ?? collapsedStored
@@ -169,6 +172,7 @@ export function AppShell({ children, user }: {
   return (
     <div className="flex min-h-screen bg-background">
       {/* Sidebar desktop */}
+      {!isPresentation && (
       <aside className={cn('sticky top-0 hidden h-screen shrink-0 flex-col bg-sidebar text-sidebar-foreground transition-[width] duration-200 lg:flex', collapsed ? 'w-[76px]' : 'w-[248px]')}>
         <div className={cn('flex h-16 items-center border-b border-sidebar-border px-3', collapsed && 'justify-center px-1')}>
           <Brand collapsed={collapsed} />
@@ -187,9 +191,11 @@ export function AppShell({ children, user }: {
         <div className="pt-3">{navList()}</div>
         {sidebarFooter()}
       </aside>
+      )}
 
       {/* Conteúdo */}
       <div className="flex min-w-0 flex-1 flex-col">
+        {!isPresentation && (
         <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-border bg-card/90 px-3 backdrop-blur-sm sm:px-5">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
@@ -254,6 +260,7 @@ export function AppShell({ children, user }: {
             </DropdownMenu>
           </div>
         </header>
+        )}
 
         <main className="min-w-0 flex-1">{children}</main>
       </div>
