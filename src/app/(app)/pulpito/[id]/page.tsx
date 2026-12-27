@@ -305,8 +305,10 @@ export default function PulpitPage({ params }: { params: Promise<{ id: string }>
     if (!start || !t) return
     const dx = t.clientX - start.x
     const dy = t.clientY - start.y
-    if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx)) scrollBy(-dy > 0 ? window.innerHeight * 0.6 : -window.innerHeight * 0.6)
-    else if (Math.abs(dx) > 90) goToSection(activeSection + (dx < 0 ? 1 : -1))
+    // A rolagem vertical é nativa: acompanha o dedo exatamente (1:1),
+    // sem pulos artificiais. Aqui só tratamos o gesto horizontal
+    // para navegar entre seções.
+    if (Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy)) goToSection(activeSection + (dx < 0 ? 1 : -1))
   }
 
   const prepareOffline = async () => {
@@ -394,7 +396,7 @@ export default function PulpitPage({ params }: { params: Promise<{ id: string }>
 
       {/* Conteúdo da mensagem */}
       <div ref={scrollRef} onScroll={onScroll} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
-        className="min-h-0 flex-1 overflow-y-auto scroll-smooth">
+        className="min-h-0 flex-1 touch-pan-y overflow-y-auto scroll-smooth">
         <article
           ref={contentRef}
           className="sermon-prose mx-auto px-4 pb-28 pt-4 sm:px-8"
