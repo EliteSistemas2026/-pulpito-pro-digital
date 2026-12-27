@@ -1,0 +1,40 @@
+# Dependencies
+node_modules
+
+# Production
+/dist
+/.next
+/out
+
+# Local data (local driver)
+.data/
+.pulpito.json
+
+# Test results
+/test-results/
+/playwright-report/
+
+# Vercel
+/.vercel
+/vercel.json
+
+# Environment variables
+.env*
+!.env.example
+
+# Prisma
+prisma/migrations/*
+!.prisma/
+schema.prisma
+
+# Middleware Next.js Insights
+.next/standalone
+
+# Bundle analyzer
+/stats.json
+
+# Docker
+.dockerignore
+
+# Runtime
+*.seed

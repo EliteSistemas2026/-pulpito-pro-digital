@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --navy: #0B1F3A;
+  --navy-700: #132F55;
+  --navy-600: #1D4273;
+  --gold: #C9A227;
+  --gold-soft: #E7D18B;
+  --gold-wash: #FBF6E7;
+
+  --background: #F7F8FA;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #0B1F3A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF1F5;
+  --secondary-foreground: #1E293B;
+  --muted: #F1F4F8;
+  --muted-foreground: #64748B;
+  --accent: #FBF6E7;
+  --accent-foreground: #785D0E;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #C9A227;
+  --sidebar: #0B1F3A;
+  --sidebar-foreground: #E2E8F0;
+  --sidebar-accent: #173559;
+  --sidebar-border: #1E3C61;
+  --radius: 0.75rem;
+  --shadow-soft: 0 1px 2px rgba(11, 31, 58, .04), 0 8px 24px rgba(11, 31, 58, .06);
+  --font-inter: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-libre-baskerville: 'Libre Baskerville', 'Georgia', 'Cambria', serif;
+}
+
+.dark {
+  --background: #071224;
+  --foreground: #E8EDF5;
+  --card: #0D1C32;
+  --card-foreground: #E8EDF5;
+  --popover: #0D1C32;
+  --popover-foreground: #E8EDF5;
+  --primary: #C9A227;
+  --primary-foreground: #0B1F3A;
+  --secondary: #162A45;
+  --secondary-foreground: #E2E8F0;
+  --muted: #122340;
+  --muted-foreground: #94A3B8;
+  --accent: #2A2412;
+  --accent-foreground: #E7D18B;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #1E3350;
+  --input: #1E3350;
+  --ring: #C9A227;
+  --sidebar: #06101F;
+  --sidebar-foreground: #CBD5E1;
+  --sidebar-accent: #122540;
+  --sidebar-border: #162C48;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, .25), 0 10px 30px rgba(0, 0, 0, .3);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-navy: var(--navy);
+  --color-gold: var(--gold);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-libre-baskerville), Georgia, 'Times New Roman', serif;
+}
+
+* { border-color: var(--border); }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(201, 162, 39, .3); }
+
+/* Scrollbar discreta */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, .35); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, .6); }
+
+.card-shadow { box-shadow: var(--shadow-soft); }
+
+.gold-gradient {
+  background: linear-gradient(135deg, #C9A227 0%, #E7D18B 50%, #C9A227 100%);
+}
+
+.navy-gradient {
+  background: linear-gradient(135deg, #0B1F3A 0%, #163561 100%);
+}
+
+/* Conteúdo do editor / sermão */
+.sermon-prose {
+  font-family: var(--font-serif);
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+.sermon-prose h1, .sermon-prose h2, .sermon-prose h3 {
+  font-family: var(--font-sans);
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin-top: 1.4em;
+  margin-bottom: .5em;
+}
+.dark .sermon-prose h1, .dark .sermon-prose h2, .dark .sermon-prose h3 { color: #E7D18B; }
+.sermon-prose h1 { font-size: 1.8rem; }
+.sermon-prose h2 { font-size: 1.45rem; }
+.sermon-prose h3 { font-size: 1.2rem; }
+.sermon-prose p { margin: .65em 0; }
+.sermon-prose ul { list-style: disc; padding-left: 1.5rem; margin: .7em 0; }
+.sermon-prose ol { list-style: decimal; padding-left: 1.5rem; margin: .7em 0; }
+.sermon-prose li { margin: .3em 0; }
+.sermon-prose blockquote {
+  border-left: 3px solid var(--gold);
+  padding: .4rem 1rem;
+  margin: 1rem 0;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+.sermon-prose hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+.sermon-prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-family: var(--font-sans); font-size: .9rem; }
+.sermon-prose td, .sermon-prose th { border: 1px solid var(--border); padding: .5rem .7rem; text-align: left; }
+.sermon-prose th { background: var(--muted); font-weight: 600; }
+.sermon-prose img { max-width: 100%; height: auto; border-radius: .5rem; }
+.sermon-prose mark { background: #FDE047; color: #0F172A; padding: 0 .15rem; border-radius: 2px; }
+.sermon-prose a { color: #1D4ED8; text-decoration: underline; }
+.dark .sermon-prose a { color: #93C5FD; }
+
+.sermon-block {
+  border-left: 3px solid var(--gold);
+  background: linear-gradient(90deg, rgba(201,162,39,.07), transparent 70%);
+  padding: .5rem 1rem;
+  margin: 1.35rem 0;
+  border-radius: 0 .5rem .5rem 0;
+}
+.sermon-block-label {
+  font-family: var(--font-sans);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #A8841E;
+  margin: 0 0 .5rem;
+}
+.dark .sermon-block-label { color: #E7D18B; }
+
+/* TipTap editor */
+.ProseMirror { outline: none; min-height: 380px; }
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  height: 0;
+}
+.ProseMirror .sermon-block { cursor: default; }
+.ProseMirror .sermon-block:focus-within { border-left-color: var(--gold); }
+.ProseMirror-selectednode { outline: 2px solid var(--gold); }
+
+/* Modo Púlpito */
+.pulpit-surface {
+  background: #070D18;
+  color: #F1F5F9;
+}
+.pulpit-surface .pulpit-content {
+  font-family: var(--font-serif);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  text-wrap: balance;
+}
+.pulpit-surface h1, .pulpit-surface h2, .pulpit-surface h3 {
+  font-family: var(--font-sans);
+  color: #E7D18B;
+  font-weight: 700;
+  margin: 1em 0 .5em;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, .45); }
+  50% { box-shadow: 0 0 0 8px rgba(201, 162, 39, 0); }
+}
+.pulse-gold { animation: pulse-gold 2s infinite; }
