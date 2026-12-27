@@ -98,6 +98,16 @@ export async function consumeVerificationToken(identifier: string, token: string
   return (found.expires instanceof Date ? found.expires : new Date(found.expires)).getTime() > Date.now()
 }
 
+// Converte campos BigInt em Number para que Response.json não falhe
+// ("Do not know how to serialize a BigInt").
+function plainSettings(settings: UserSettingsRecord): UserSettingsRecord {
+  return {
+    ...settings,
+    storageUsedBytes: Number(settings.storageUsedBytes),
+    storageQuotaBytes: Number(settings.storageQuotaBytes),
+  }
+}
+
 export async function getSettings(userId: string): Promise<UserSettingsRecord> {
   let settings = await db().findFirst('user_settings', { userId })
   if (!settings) {
@@ -108,7 +118,7 @@ export async function getSettings(userId: string): Promise<UserSettingsRecord> {
       storageQuotaBytes: Number(process.env.STORAGE_QUOTA_MB ?? 500) * 1024 * 1024,
     })
   }
-  return settings
+  return plainSettings(settings)
 }
 
 export async function updateSettings(
@@ -130,7 +140,7 @@ export async function updateSettings(
     if (input[key] !== undefined) data[key] = input[key]
   }
   const settings = await db().findFirst('user_settings', { userId })
-  return db().update('user_settings', settings!.id, data)
+  return plainSettings(await db().update('user_settings', settings!.id, data))
 }
 
 // ─── Favoritos ───────────────────────────────────────────────────────────────

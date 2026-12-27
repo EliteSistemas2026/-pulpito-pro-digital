@@ -337,10 +337,18 @@ export default function PulpitPage({ params }: { params: Promise<{ id: string }>
   const timerPositionClass = {
     'bottom-right': 'bottom-5 right-5',
     'bottom-left': 'bottom-5 left-5',
-    'top-right': 'top-20 right-5',
-    'top-left': 'top-20 left-5',
+    'top-right': 'top-1.5 right-14',
+    'top-left': 'top-1.5 left-3',
   }[prefs.timer.position]
-  const timerSizeClass = { pequena: 'text-lg px-3 py-1.5', media: 'text-2xl px-4 py-2', grande: 'text-4xl px-5 py-3' }[prefs.timer.size]
+  const timerSizeClass = { pequena: 'text-sm px-2.5 py-1', media: 'text-lg px-3 py-1.5', grande: 'text-3xl px-4 py-2' }[prefs.timer.size]
+  const timerAtTop = prefs.timer.position.startsWith('top')
+  const timerPhaseClass = timer.phase === 'expired'
+    ? 'border-red-500 bg-red-600/80 text-white animate-pulse'
+    : timer.phase === 'orange'
+      ? 'border-orange-400 bg-orange-600/70 text-white'
+      : timer.phase === 'yellow'
+        ? 'border-amber-400 bg-amber-500/70 text-white'
+        : 'border-white/10 bg-black/40 text-white/90'
 
   return (
     <div className={cn('relative flex h-screen flex-col overflow-hidden', themeClass)}>
@@ -353,6 +361,14 @@ export default function PulpitPage({ params }: { params: Promise<{ id: string }>
           <h1 className="truncate text-sm font-semibold sm:text-base">{sermon.title}</h1>
           <p className="truncate text-xs opacity-70">{sermon.mainVerse || sermon.subtitle || 'Modo Púlpito'}</p>
         </div>
+        {prefs.timer.visible && timerAtTop && (
+          <span className={cn('flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-sm font-semibold tabular-nums backdrop-blur-md', timerPhaseClass)}
+            title="Timer (T inicia/pausa · R zera)" aria-label={`Timer: ${formatTimer(timer.displayedSeconds)}`}>
+            <Clock className="h-3.5 w-3.5 shrink-0" />
+            {formatTimer(timer.displayedSeconds)}
+            {prefs.timer.visualAlerts && timer.phase === 'expired' && <span className="text-[10px] font-bold uppercase">Tempo!</span>}
+          </span>
+        )}
         {!online && <Badge variant="gold" className="gap-1"><CloudOff className="h-3 w-3" /> Offline</Badge>}
         {savingPrefs && <span className="hidden items-center gap-1 text-[11px] opacity-70 sm:inline-flex"><Loader2 className="h-3 w-3 animate-spin" /> Salvando ajustes</span>}
         <div className="flex flex-wrap items-center gap-1">
@@ -381,7 +397,7 @@ export default function PulpitPage({ params }: { params: Promise<{ id: string }>
         className="min-h-0 flex-1 overflow-y-auto scroll-smooth">
         <article
           ref={contentRef}
-          className="sermon-prose mx-auto px-6 pb-32 pt-8 sm:px-10"
+          className="sermon-prose mx-auto px-4 pb-28 pt-4 sm:px-8"
           style={{
             maxWidth: prefs.pulpit.maxWidth,
             fontSize: `${prefs.pulpit.fontSize}px`,
@@ -433,16 +449,12 @@ export default function PulpitPage({ params }: { params: Promise<{ id: string }>
         </div>
       )}
 
-      {/* Timer flutuante */}
-      {prefs.timer.visible && (
-        <div className={cn('pointer-events-auto absolute z-20 select-none rounded-xl border backdrop-blur-md', timerPositionClass, timerSizeClass,
-          timer.phase === 'expired' ? 'border-red-500 bg-red-600/80 text-white animate-pulse'
-            : timer.phase === 'orange' ? 'border-orange-400 bg-orange-600/70 text-white'
-              : timer.phase === 'yellow' ? 'border-amber-400 bg-amber-500/70 text-white'
-                : 'border-white/15 bg-black/50 text-white')}>
+      {/* Timer flutuante (posições inferiores, ou no topo quando a barra está oculta) */}
+      {prefs.timer.visible && (!timerAtTop || !controlsVisible) && (
+        <div className={cn('pointer-events-auto absolute z-40 select-none rounded-full border font-mono font-semibold tabular-nums backdrop-blur-md', timerPositionClass, timerSizeClass, timerPhaseClass)}>
           <div className="flex items-center gap-2">
-            <Clock className={cn('shrink-0', prefs.timer.size === 'grande' ? 'h-6 w-6' : 'h-4 w-4')} />
-            <span className="font-mono font-bold tabular-nums">{formatTimer(timer.displayedSeconds)}</span>
+            <Clock className={cn('shrink-0', prefs.timer.size === 'grande' ? 'h-6 w-6' : 'h-3.5 w-3.5')} />
+            <span>{formatTimer(timer.displayedSeconds)}</span>
           </div>
           {prefs.timer.visualAlerts && timer.phase !== 'normal' && (
             <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider">
@@ -506,7 +518,7 @@ export default function PulpitPage({ params }: { params: Promise<{ id: string }>
                 <div className="space-y-1.5"><Label>Posição</Label>
                   <Select value={prefs.timer.position} onValueChange={(v) => applyPrefs({ ...prefs, timer: { ...prefs.timer, position: v as TimerSettings['position'] } })}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent><SelectItem value="bottom-right">Inferior direita</SelectItem><SelectItem value="bottom-left">Inferior esquerda</SelectItem><SelectItem value="top-right">Superior direita</SelectItem><SelectItem value="top-left">Superior esquerda</SelectItem></SelectContent>
+                    <SelectContent><SelectItem value="top-right">Topo (discreto)</SelectItem><SelectItem value="top-left">Topo esquerda</SelectItem><SelectItem value="bottom-right">Inferior direita</SelectItem><SelectItem value="bottom-left">Inferior esquerda</SelectItem></SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-1.5"><Label>Tamanho</Label>
