@@ -3,7 +3,6 @@
 import * as React from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { signIn } from 'next-auth/react'
 import { toast } from 'sonner'
 import { Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -22,15 +21,8 @@ export default function RegisterPage() {
     setLoading(true)
     try {
       await apiPost('/api/auth/register', form)
-      const result = await signIn('credentials', { email: form.email, password: form.password, redirect: false })
-      if (result?.error) {
-        toast.success('Conta criada! Entre com seus dados.')
-        router.push('/login')
-        return
-      }
-      toast.success('Conta criada com sucesso!')
-      router.push('/')
-      router.refresh()
+      toast.success('Conta criada com sucesso! Faça login para continuar.')
+      router.push('/login')
     } catch (error) {
       toast.error(error instanceof ApiClientError ? error.message : 'Não foi possível concluir o cadastro.')
     } finally {
